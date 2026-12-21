@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Сотка · Мяу сти?</title>
+<!-- styles -->
+</head>
+<body data-mode="start">
+<canvas id="stage" aria-label="Сотка в ТикТоке. Огонёк за 100 дней переписки. Вечеринка, побег и ночная смена"></canvas>
+<div class="vignette"></div>
+<div id="bars"></div>
+<div id="fx"></div>
+<div class="tape"></div>
+<div id="daybreak" hidden><b>06:00</b><span>СМЕНА СДАНА</span></div>
+<div id="happy" hidden><div>ХЭППИ ЭНД</div></div>
+<div class="controls">
+  <button id="sound" title="Звук (M)" aria-label="Выключить звук"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="cross" d="m16 9 6 6m0-6-6 6"/></svg></button>
+  <button id="pause" title="Пауза (Esc)" aria-label="Пауза"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button>
+</div>
+<section id="intro">
+  <div class="mast">
+    <div class="brand"><svg viewBox="0 0 40 30"><path fill="currentColor" d="M3 2v20h4v4h7v2h12v-2h7v-4h4V2h-5v4h-4v4H12V6H8V2Z"/><path fill="#201127" d="M11 14h4v5h-4zm14 0h4v5h-4zm-8 6h6v2h-6z"/></svg> МЯУ СТИ?</div>
+    <div class="logo"><h1>СОТКА</h1><div class="tag">В ТИКТОКЕ</div><svg class="spark" aria-hidden="true" viewBox="0 0 100 120">
+      <path d="M51 2C54 33 20 37 26 63Q15 56 15 42C-8 79 13 114 49 116C85 116 106 81 84 43Q84 58 75 62C82 32 66 16 51 2Z" fill="#ff5235" stroke="#210e24" stroke-width="4"/>
+      <path d="M52 38C54 58 26 65 28 88C29 106 44 112 51 112C73 110 84 88 66 68Q66 78 59 82Q68 55 52 38Z" fill="#ffe457"/>
+      <path d="M47 80Q50 86 45 91C37 100 45 109 51 109C65 107 59 89 47 80Z" fill="#fff3cc"/>
+    </svg></div>
+    <div id="launch" aria-live="polite">
+      <button id="fullscreen" class="action" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg>
+        ОТКРЫТЬ ВО ВЕСЬ ЭКРАН
+      </button>
+      <button id="start" class="action" disabled><i></i><span>ЗАГРУЗКА</span></button>
+      <div id="rotate" hidden>
+        <svg aria-hidden="true" viewBox="0 0 40 40">
+          <path d="M4 18A16 16 0 0 1 17 4m-5-2 5 2-3 5M36 22a16 16 0 0 1-13 14m5 2-5-2 3-5"/>
+          <g><rect x="13" y="7" width="14" height="26" rx="2"/><path d="M18 29h4"/></g>
+        </svg>
+        <span>Поверни телефон горизонтально</span>
+      </div>
+      <div id="screenHelp" hidden></div>
+    </div>
+    <div id="tips">
+      <div class="tips desktop">WASD — ходить &nbsp; / &nbsp; Тяни мышью — осмотреться</div>
+      <div class="tips mobile">Слева — идти &nbsp; / &nbsp; Справа — осмотреться</div>
+    </div>
+  </div>
+</section>
+<div id="record"><b></b> REC &nbsp;<span>00:00:00</span></div>
+<div id="stick" aria-hidden="true"><i></i></div>
+<div id="dot"></div>
+<div id="talk" hidden>
+  <div class="face"><canvas width="48" height="48"></canvas></div>
+  <div class="box"><strong></strong><p></p></div>
+</div>
+<!-- watch -->
+<section id="menu" hidden>
+  <div class="panel">
+    <h2>ПАУЗА</h2><div id="outcome"></div>
+    <button class="action" id="resume"><i></i>ПРОДОЛЖИТЬ</button>
+    <button class="secondary" id="repeat">Начало</button>
+    <button class="secondary" id="grek">Вход Грека</button>
+    <button class="secondary" id="shift">Офис</button>
+    <button class="secondary" id="ending">Конец</button>
+    <small>«Disco Medusae» · Kevin MacLeod<br>incompetech.com · фрагмент<br><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small>
+  </div>
+</section>
+<div id="error" hidden>Для игры нужен WebGL 2. Включи аппаратное ускорение в браузере и перезагрузи страницу.</div>
+<!-- licenses -->
+<!-- bundle -->
+</body></html>

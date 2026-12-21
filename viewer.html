@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FNaF 1 · 3D Pizzeria Map Base</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene-canvas" aria-label="3D карта пиццерии FNaF 1"></canvas>
+
+    <!-- Subtle CCTV scanlines (visible only on CAM_* presets) -->
+    <div id="cctv-overlay" class="cctv-overlay hidden" aria-hidden="true">
+      <div class="cctv-frame"></div>
+      <div class="cctv-rec"><span class="rec-dot"></span> REC</div>
+    </div>
+
+    <!-- Top-left status badge -->
+    <header class="hud-top-left">
+      <div class="brand-row">
+        <span class="badge-dot"></span>
+        <h1>FAZBEAR 3D BASE</h1>
+        <span id="fps-counter" class="fps-pill">-- FPS</span>
+      </div>
+      <div id="camera-status" class="status-line">FREE CAM · Обзор сверху</div>
+      <div id="camera-hint" class="hint-line">ЛКМ — вращать · Колесо — зум · WASD / Q / E — полёт</div>
+    </header>
+
+    <!-- Collapsible HUD wrapper -->
+    <button id="hud-toggle" class="hud-toggle" type="button" title="Скрыть/показать панель">UI</button>
+
+    <!-- Bottom-left control deck -->
+    <section id="control-panel" class="hud-panel hud-bottom-left" aria-label="Управление сценой">
+      <div class="panel-group">
+        <span class="group-label">Режим</span>
+        <div class="btn-row">
+          <button id="btn-mode-free" class="ui-btn active" type="button">Free Cam</button>
+          <button id="btn-mode-office" class="ui-btn" type="button">Office View</button>
+        </div>
+      </div>
+
+      <div class="panel-group">
+        <span class="group-label">Геометрия и свет</span>
+        <label class="toggle-row">
+          <input id="chk-ceiling" type="checkbox" checked />
+          <span>Потолок</span>
+        </label>
+        <label class="toggle-row">
+          <input id="chk-worklight" type="checkbox" />
+          <span>Рабочий свет (ярко)</span>
+        </label>
+      </div>
+
+      <div class="panel-group">
+        <span class="group-label">Офис · Двери и свет</span>
+        <div class="btn-grid-2">
+          <button id="btn-door-left" class="ui-btn door-btn" type="button">L DOOR: OPEN</button>
+          <button id="btn-door-right" class="ui-btn door-btn" type="button">R DOOR: OPEN</button>
+          <button id="btn-light-left" class="ui-btn light-btn" type="button">L LIGHT: OFF</button>
+          <button id="btn-light-right" class="ui-btn light-btn" type="button">R LIGHT: OFF</button>
+        </div>
+      </div>
+
+      <div class="panel-group">
+        <span class="group-label">Клоун · Просмотр</span>
+        <div class="btn-row">
+          <button id="btn-clown-focus" class="ui-btn" type="button">Осмотреть</button>
+          <button id="btn-clown-pose" class="ui-btn" type="button">Поза: idle</button>
+        </div>
+        <button id="btn-clown-spot" class="ui-btn" type="button">Место: Сцена</button>
+      </div>
+    </section>
+
+    <!-- Bottom-right classic FNaF 1 camera map grid -->
+    <section id="camera-panel" class="hud-panel hud-bottom-right" aria-label="Камеры наблюдения">
+      <div class="group-label map-title">CAM MAP · НАЖМИТЕ ДЛЯ РАКУРСА</div>
+      <div id="cam-grid" class="cam-map">
+        <button class="cam-btn" data-cam="CAM_1A" style="grid-area: c1a" type="button">1A<span>Stage</span></button>
+        <button class="cam-btn" data-cam="CAM_5" style="grid-area: c5" type="button">5<span>Back</span></button>
+        <button class="cam-btn" data-cam="CAM_1B" style="grid-area: c1b" type="button">1B<span>Dining</span></button>
+        <button class="cam-btn" data-cam="CAM_7" style="grid-area: c7" type="button">7<span>WC</span></button>
+        <button class="cam-btn" data-cam="CAM_1C" style="grid-area: c1c" type="button">1C<span>Cove</span></button>
+        <button class="cam-btn" data-cam="CAM_2A" style="grid-area: c2a" type="button">2A<span>W.Hall</span></button>
+        <button class="cam-btn" data-cam="CAM_4A" style="grid-area: c4a" type="button">4A<span>E.Hall</span></button>
+        <button class="cam-btn" data-cam="CAM_6" style="grid-area: c6" type="button">6<span>Kitchen</span></button>
+        <button class="cam-btn" data-cam="CAM_3" style="grid-area: c3" type="button">3<span>Closet</span></button>
+        <button class="cam-btn" data-cam="CAM_2B" style="grid-area: c2b" type="button">2B<span>W.Crn</span></button>
+        <button class="cam-btn" data-cam="OFFICE" style="grid-area: off" type="button">YOU<span>Office</span></button>
+        <button class="cam-btn" data-cam="CAM_4B" style="grid-area: c4b" type="button">4B<span>E.Crn</span></button>
+      </div>
+    </section>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

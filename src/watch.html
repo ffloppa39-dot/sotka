@@ -1,0 +1,59 @@
+<div id="run">
+  <div id="objective">
+    <b id="turn">↑</b>
+    <div><small>ДОБЕРИСЬ ДО ОХРАНЫ</small><strong id="route"></strong></div>
+  </div>
+  <div id="pursuit"></div>
+</div>
+<div id="officeHud" hidden>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M3 21V3H21V21M6 6H18M6 10H18M6 14H18M6 18H18" /></symbol>
+    <symbol id="i-lamp" viewBox="0 0 24 24">
+      <path d="M10 17L9 14A6 6 0 1 1 15 14L14 17ZM10 21H14M1 9H3M21 9H23M3 2L5 4M19 4L21 2" />
+    </symbol>
+    <symbol id="i-pad" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="M9 16H15M5 8H8M16 8H19" />
+    </symbol>
+  </svg>
+  <div id="meter">
+    <div><b id="clockText">00:00</b><span>СМЕНА ДО 06:00</span></div>
+    <div id="power">
+      <i><u></u></i><b>100%</b>
+      <div id="load"></div>
+    </div>
+  </div>
+  <div id="tablet" hidden>
+    <div id="crt"></div>
+    <div id="feed"><span>● LIVE</span><b></b></div>
+    <div id="blueprint">
+      <header><b>КОНТУР</b> / СЕТЬ 01</header>
+      <div id="diagram">
+        <svg viewBox="0 0 320 236" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M87 55H234V122H87ZM123 10H198V55H123ZM20 34H87V85H20ZM22 85H87V131H22ZM234 34H301V109H234ZM201 122H273V176H201ZM51 149H100V196H51ZM100 122H132V227H100ZM188 122H220V227H188ZM132 190H188V227H132Z"
+          />
+          <path
+            class="wires"
+            d="M52 56H161V32M160 56V97H52M160 97H264V65M114 97V208H204V97M202 147H252M114 170H74"
+          />
+        </svg>
+        <div id="channels"></div>
+        <span id="you">ВЫ</span>
+      </div>
+      <button id="pulse"><span>⚡ ВСПЫШКА</span><b>3%</b></button>
+    </div>
+    <div id="subject"></div>
+  </div>
+  <div id="panels"></div>
+  <div id="alerts" role="status">
+    <div></div>
+    <div></div>
+  </div>
+  <div id="hint"></div>
+  <button id="pad">
+    <svg><use href="#i-pad" /></svg><span>КАМЕРЫ</span><kbd>SPACE</kbd>
+  </button>
+  <div id="blackout" hidden>НЕТ ПИТАНИЯ</div>
+</div>
+<div id="shock" hidden></div>
